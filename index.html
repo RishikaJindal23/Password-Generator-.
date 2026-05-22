@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Generate a <br><span>Random Password</span></h1>
+
+        <!-- password box -->
+        <div class="display">
+            <input type="text" id="Password" placeholder="Your password here" readonly>
+            <img src="images/copy.png" onclick="copyPassword()" title="Copy">
+        </div>
+
+        <p class="copy-msg" id="copyMsg"></p>
+
+        <!-- options box -->
+        <div class="options">
+            <div class="length-row">
+                <label>Length</label>
+                <input type="range" id="lengthSlider" min="6" max="32" value="12" step="1">
+                <span id="lengthDisplay">12</span>
+            </div>
+            <div class="checks">
+                <label><input type="checkbox" id="includeUpper" checked> Uppercase (A-Z)</label>
+                <label><input type="checkbox" id="includeLower" checked> Lowercase (a-z)</label>
+                <label><input type="checkbox" id="includeNumbers" checked> Numbers (0-9)</label>
+                <label><input type="checkbox" id="includeSymbols" checked> Symbols (!@#...)</label>
+            </div>
+        </div>
+
+        <!-- strength bar -->
+        <div class="strength-row">
+            <span class="strength-text">Strength:</span>
+            <div class="strength-bar-bg">
+                <div class="strength-bar" id="strengthBar"></div>
+            </div>
+            <span id="strengthLabel">—</span>
+        </div>
+
+        <!-- generate button -->
+        <button onclick="createPassword()">
+            <img src="images/generate.png"> Generate Password
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
